@@ -1,0 +1,75 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.cache/
+
+# Python build and packaging artifacts
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test coverage and reporting
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+coverage/
+pytestdebug.log
+nosetests.xml
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+
+# Local database and runtime data
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Docker local state
+.docker/
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.code-workspace
+
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
