@@ -1,23 +1,27 @@
-from fastapi import APIRouter, status 
-from fastapi.responses import JSONResponse
-from sqlalchemy.orm import text 
-from sqlalchemy.exc import SQLAlchemyError 
+from collections.abc import AsyncGenerator 
+from contextlib import asynccontextmanager
+from fastapi import FastAPI 
 
-from app.db.session import SessionDep 
+from app.core.config import get_settings
+from app.db.session import engine
 
-router = APIRouter(tags=["heath"])
+from app.modules.health.router import router as health_router
 
-
-@router.get("/health")
-async def health_check(session:SessionDep) -> JSONResponse:
-    try: 
-        result = await session.execute(text("SELECT 1"))
-    except(SQLAlchemyError, OSError):
-        return JSONResponse(
-            statsus_code = status.HTTP_503_SERVICE_UNAVAILABLE, 
-            content = {"status": "unavialable","db": "unavailable"}
-        )
-    return JSONResponse(
-        status_code = status.HTTP_200_OK,
-        content = {"status": "available", "db": "available"}
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    # startup code
+    
+    yield 
+    await engine.dispose() # shutdown code
+    
+    
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title=settings.app_name,
+        lifespan=lifespan
     )
+    app.include_router(health_router)
+    return app
+
+app = create_app()
